@@ -42,7 +42,7 @@ typedef enum display_alphablend_mode {
 /**
  * @brief display pixel format
  */
-typedef enum display_pixel_format {
+typedef enum hpm_display_pixel_format {
     display_pixel_format_argb8888,
     display_pixel_format_rgb565,
     display_pixel_format_rgb555,

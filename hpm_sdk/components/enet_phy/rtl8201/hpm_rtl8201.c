@@ -1,5 +1,5 @@
 /*
- * Copyright (c) 2021-2025 HPMicro
+ * Copyright (c) 2021-2026 HPMicro
  *
  * SPDX-License-Identifier: BSD-3-Clause
  *
@@ -89,13 +89,13 @@ bool rtl8201_basic_mode_init(ENET_Type *ptr, uint32_t phy_addr, rtl8201_config_t
 
     enet_write_phy(ptr, phy_addr, RTL8201_BMCR, data);
 
-#if defined(RMII) && RMII
-    if (config->rmii_refclk_dir == enet_phy_rmii_refclk_dir_in) {
-        rtl8201_set_rmii_refclk_direction(ptr, phy_addr, rtl8201_config_refclk_input);
-    } else {
-        rtl8201_set_rmii_refclk_direction(ptr, phy_addr, rtl8201_config_refclk_output);
+    if (config->media_interface == enet_inf_rmii) {
+        if (config->rmii_refclk_dir == enet_phy_rmii_refclk_dir_in) {
+            rtl8201_set_rmii_refclk_direction(ptr, phy_addr, rtl8201_config_refclk_input);
+        } else {
+            rtl8201_set_rmii_refclk_direction(ptr, phy_addr, rtl8201_config_refclk_output);
+        }
     }
-#endif
 
     return true;
 }
